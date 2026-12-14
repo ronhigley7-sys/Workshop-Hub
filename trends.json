@@ -2,6 +2,66 @@
  "updated": "2026-12-14",
  "items": [
   {
+   "name": "Monogrammed nightstand tray",
+   "why": "Hotel style bedrooms trending",
+   "level": "Beginner",
+   "tool": "CNC"
+  },
+  {
+   "name": "Lily pad catchall tray",
+   "why": "Mossy green nature decor",
+   "level": "Beginner",
+   "tool": "CNC"
+  },
+  {
+   "name": "Carved ornate mirror frame",
+   "why": "Ornate mirrors gaining interest",
+   "level": "Advanced",
+   "tool": "CNC"
+  },
+  {
+   "name": "Swan silhouette trinket tray",
+   "why": "Swan decor on the rise",
+   "level": "Intermediate",
+   "tool": "CNC"
+  },
+  {
+   "name": "Record and magazine display ledge",
+   "why": "Analog collections on show",
+   "level": "Beginner",
+   "tool": "Saw"
+  },
+  {
+   "name": "Collectible card display frame",
+   "why": "Card collection displays rising",
+   "level": "Intermediate",
+   "tool": "CNC"
+  },
+  {
+   "name": "Puzzle night sorting trays",
+   "why": "Home puzzle nights growing",
+   "level": "Beginner",
+   "tool": "CNC"
+  },
+  {
+   "name": "Wooden strategy game board",
+   "why": "Analog game nights",
+   "level": "Intermediate",
+   "tool": "CNC"
+  },
+  {
+   "name": "Curvy sculptural side table",
+   "why": "Sinuous curves in furniture",
+   "level": "Advanced",
+   "tool": "Both"
+  },
+  {
+   "name": "Layered silhouette bookends",
+   "why": "Popular CNC decor seller",
+   "level": "Beginner",
+   "tool": "CNC"
+  },
+  {
    "name": "Slat wall panel",
    "why": "Japandi slatted accents",
    "level": "Beginner",
@@ -104,18 +164,6 @@
    "tool": "Saw"
   },
   {
-   "name": "Monitor riser",
-   "why": "Desk organization",
-   "level": "Beginner",
-   "tool": "CNC"
-  },
-  {
-   "name": "Headphone and controller stand",
-   "why": "Gaming desk gear",
-   "level": "Beginner",
-   "tool": "CNC"
-  },
-  {
    "name": "Pet leash station",
    "why": "Personalized pet gifts",
    "level": "Beginner",
@@ -138,24 +186,6 @@
    "why": "Handcrafted boxes",
    "level": "Intermediate",
    "tool": "Both"
-  },
-  {
-   "name": "Cedar planter boxes",
-   "why": "Outdoor living",
-   "level": "Beginner",
-   "tool": "Saw"
-  },
-  {
-   "name": "Cornhole boards",
-   "why": "Yard games",
-   "level": "Intermediate",
-   "tool": "CNC"
-  },
-  {
-   "name": "Outdoor serving caddy",
-   "why": "Outdoor entertaining",
-   "level": "Beginner",
-   "tool": "Saw"
   },
   {
    "name": "Layered topographic map art",
@@ -182,24 +212,6 @@
    "tool": "CNC"
   },
   {
-   "name": "Striped circus style stool",
-   "why": "Pinterest 2026 playful stripes",
-   "level": "Intermediate",
-   "tool": "Both"
-  },
-  {
-   "name": "Neo deco fan shelf",
-   "why": "Pinterest 2026 Neo Deco",
-   "level": "Intermediate",
-   "tool": "CNC"
-  },
-  {
-   "name": "Rattan inset cabinet door",
-   "why": "Rattan decor",
-   "level": "Intermediate",
-   "tool": "Both"
-  },
-  {
    "name": "Reading nook book ledge",
    "why": "Cozy reading corners",
    "level": "Beginner",
@@ -222,18 +234,6 @@
    "why": "Kitchen gift",
    "level": "Beginner",
    "tool": "CNC"
-  },
-  {
-   "name": "Yarn bowl",
-   "why": "Craft accessory gift",
-   "level": "Intermediate",
-   "tool": "CNC"
-  },
-  {
-   "name": "Wine rack",
-   "why": "Home entertaining",
-   "level": "Intermediate",
-   "tool": "Saw"
   },
   {
    "name": "Lap desk",
