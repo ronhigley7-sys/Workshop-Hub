@@ -31,3 +31,21 @@ return {note,big:Math.max(W,H)>31,svg:`<svg xmlns="http://www.w3.org/2000/svg" w
 
 function svgPanel(p,i){const d=design(p);return '<h3>SVG layout</h3><p style="background:#fff;border:1px solid #ddd;padding:8px"><img style="width:100%;max-height:420px" alt="Layout preview" src="data:image/svg+xml,'+encodeURIComponent(d.svg)+'"></p><p>'+esc(d.note)+'</p><button onclick="downloadLayout('+i+')">Download SVG</button><p><small>Draft layout: check every size and hole before cutting. Convert text to paths in your CAM software.'+(d.big?' Larger than about 31 in, so check your CNC travel or cut with a saw.':'')+'</small></p>'}
 function downloadLayout(i){const p=s.projects[i];download((p.name.replace(/[^\p{L}\p{N}]+/gu,' ').trim()||'layout')+'.svg',design(p).svg,'image/svg+xml')}
+
+// ---- Per-project router settings: added to every project's build guide automatically ----
+// Each rule: [name pattern, default wood, [[operation, first-choice bit, optional alternative], ...]]. First match wins.
+const projOps=[
+[/hold-?down|round material|three-jaw/i,'Plywood',[['Alignment holes, slots and nut pockets','#9-04'],['Outside profile (leave tabs)','#9-04']]],
+[/sign|crest|barber|welcome/i,'Pine',[['Large lettering','#6 wide V-bit','#9-02'],['Pockets and card slots','#9-04','#4'],['Fine detail','#9-03','#6'],['Outside profile (leave tabs)','#9-04']]],
+[/chess/i,'Hardwood',[['Flatten the surface','#9-01'],['Square pockets for resin or inlay','#4','#1'],['Outside profile (leave tabs)','#9-04']]],
+[/leash/i,'Pine',[['Name lettering','#6 wide V-bit','#9-02'],['Paw pockets','#4','#1'],['Fine detail','#9-03'],['Outside profile (leave tabs)','#9-04']]],
+[/cutting|charcuterie|serving/i,'Hardwood',[['Flatten the board','#9-01'],['Juice groove and rounded grooves','#5','#2'],['Handle slots','#9-04'],['Outside profile (leave tabs)','#9-04']]],
+[/bit organi/i,'Pine',[['Bit pockets','#9-04','#4'],['Engraved labels','#9-03','#6'],['Outside profile (leave tabs)','#9-04']]],
+[/./,'Plywood',[['Pockets, dados and joints','#9-04','#4'],['Holes and slots','#9-04'],['Outside profile (leave tabs)','#9-04']]]
+];
+function opsBlock(p){const r=projOps.find(x=>x[0].test(p.name));window.__opsRule=r;
+return '<h3>Router settings for this project</h3><label>Wood <select id="poWood" onchange="opsOut()">'+Object.keys(woods).map(w=>'<option'+(w===r[1]?' selected':'')+'>'+w+'</option>').join('')+'</select></label><div id="poOut"></div><small>Starting estimates, not manufacturer specs. Stepover for pockets: about 40% of cutter diameter (0.10 in for 1/4 in, 0.05 in for 1/8 in). Test on scrap, keep cuts light, leave tabs.</small>'}
+function opsOut(){const o=document.getElementById('poOut'),w=document.getElementById('poWood'),r=window.__opsRule;if(!o||!w||!r)return;
+o.innerHTML=r[2].map(op=>'<p><b>'+esc(op[0])+'</b></p>'+bitLine(op[1],w.value)+(op[2]?'<p><small>Alternative</small></p>'+bitLine(op[2],w.value):'')).join('')}
+addEventListener('load',()=>{const o=window.openProject;if(typeof o!=='function')return;
+window.openProject=function(i){o(i);try{const p=s.projects[i],h=[...document.querySelectorAll('#app h3')].find(x=>x.textContent==='Photos and renders');if(!p||!h)return;h.insertAdjacentHTML('beforebegin',opsBlock(p));opsOut()}catch(e){}}});
