@@ -53,7 +53,9 @@ function showShopList(i){
 const shopWords={one:1,two:2,three:3,four:4,five:5,six:6};
 function shopQty(q){q=(q||'').trim();if(!q)return null;let w=q.match(/^(one|two|three|four|five|six)\b/i);if(w)return shopWords[w[1].toLowerCase()];let m=q.match(/^(\d+)(?![\d"”x×\/.¼½¾])\s*(ft\b|linear|in\b|x\b|×|"|”)?/i);return m&&!m[2]?+m[1]:null}
 // How many to buy. Combined lists add each source list's quantity once; items with no quantity count as 1 (buy once).
+const shopSheets={'¼" plywood':'1 sheet, 4x8','½" plywood':'1 sheet, 4x8','¾" plywood':'1 sheet, 2x4 ft'};
 function shopBuy(it,l){let lines;
+  if(/Rip sled/.test(l.name)&&/Crosscut sled/.test(l.name)&&shopSheets[it.n])return shopSheets[it.n];
   if(/^Combined:/.test(l.name)){let q=it.q||'',head=q.startsWith('Needed for ')?q.slice(11).split(' — ')[0]:'',k=x=>x.toLowerCase().replace(/\s+/g,' ').trim(),nm=k(it.n);
     lines=[];(s.shopping||[]).filter(b=>!/^Combined:/.test(b.name)&&head.includes(b.name)).forEach(b=>{let f=b.items.find(x=>k(x.n)===nm);if(f)lines.push(f.q||'')});
     if(!lines.length)lines=[q.startsWith('Needed for ')?'':q]}
