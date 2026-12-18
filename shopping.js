@@ -42,13 +42,24 @@ function showShopList(i){
   let l=s.shopping[i],t=shopStats(l),sec=null,h='<p><button onclick="shopOpen=null;showShopping()">‹ All lists</button> <button onclick="shopEdit=!shopEdit;showShopList('+i+')">'+(shopEdit?'Done':'Edit')+'</button></p><h2>'+esc(l.name)+'</h2><p>'+t.left+' left'+(t.cost?' · about '+shopMoney(t.cost):'')+'</p>'+(l.note?'<p><small>'+esc(l.note)+'</small></p>':'');
   l.items.forEach((it,j)=>{
     if((it.s||'')!==sec){sec=it.s||'';h+='<h3>'+esc(sec||'Items')+'</h3>'}
-    h+='<article style="padding:10px 14px;margin:8px 0'+(it.done?';opacity:.55':'')+'"><label style="display:flex;gap:12px;align-items:center;padding:0"><input type=checkbox style="width:24px;height:24px;flex:none" '+(it.done?'checked ':'')+'onchange="shopToggle('+i+','+j+',this.checked)"><span style="flex:1;min-width:0;overflow-wrap:anywhere'+(it.done?';text-decoration:line-through':'')+'">'+esc(it.n)+(it.q||it.p?'<br><small>'+esc([it.q,shopMoney(it.p)].filter(Boolean).join(' · '))+'</small>':'')+'</span>'+(shopEdit?'<button type=button onclick="shopRemove('+i+','+j+')">Remove</button>':'')+'</label></article>';
+    h+='<article style="padding:10px 14px;margin:8px 0'+(it.done?';opacity:.55':'')+'"><label style="display:flex;gap:12px;align-items:center;padding:0"><input type=checkbox style="width:24px;height:24px;flex:none" '+(it.done?'checked ':'')+'onchange="shopToggle('+i+','+j+',this.checked)"><span style="flex:1;min-width:0;overflow-wrap:anywhere'+(it.done?';text-decoration:line-through':'')+'">'+esc(it.n)+' <b>· Buy '+shopBuy(it,l)+'</b>'+(it.q||it.p?'<br><small>'+esc([it.q,shopMoney(it.p)].filter(Boolean).join(' · '))+'</small>':'')+'</span>'+(shopEdit?'<button type=button onclick="shopRemove('+i+','+j+')">Remove</button>':'')+'</label></article>';
   });
   h+='<form id=shopAdd style="display:flex;gap:6px;margin-top:14px"><input required name=n placeholder="Add item" style="flex:1;min-width:0"><input name=p placeholder="$" inputmode=decimal style="width:80px"><button>Add</button></form>';
   if(shopEdit)h+='<p><button onclick="shopDelete('+i+')">Delete this list</button></p>';
   app.innerHTML=h;
   document.getElementById('shopAdd').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),n=f.get('n').trim();if(!n)return;l.items.push({n,q:'',p:parseFloat(f.get('p'))||0,s:'Added',done:false});save();showShopList(i)};
 }
+
+const shopWords={one:1,two:2,three:3,four:4,five:5,six:6};
+function shopQty(q){q=(q||'').trim();if(!q)return null;let w=q.match(/^(one|two|three|four|five|six)\b/i);if(w)return shopWords[w[1].toLowerCase()];let m=q.match(/^(\d+)(?![\d"”x×\/.¼½¾])\s*(ft\b|linear|in\b|x\b|×|"|”)?/i);return m&&!m[2]?+m[1]:null}
+// How many to buy. Combined lists add each source list's quantity once; items with no quantity count as 1 (buy once).
+function shopBuy(it,l){let lines;
+  if(/^Combined:/.test(l.name)){let q=it.q||'',head=q.startsWith('Needed for ')?q.slice(11).split(' — ')[0]:'',k=x=>x.toLowerCase().replace(/\s+/g,' ').trim(),nm=k(it.n);
+    lines=[];(s.shopping||[]).filter(b=>!/^Combined:/.test(b.name)&&head.includes(b.name)).forEach(b=>{let f=b.items.find(x=>k(x.n)===nm);if(f)lines.push(f.q||'')});
+    if(!lines.length)lines=[q.startsWith('Needed for ')?'':q]}
+  else lines=[it.q||''];
+  let used=lines.filter(x=>x),n=used.length?used.reduce((t,x)=>{let v=shopQty(x);return t+(v===null?1:v)},0):1;
+  return n+(lines.some(x=>/["”]/.test(x))?(n==1?' piece':' pieces'):'')}
 function shopToggle(i,j,v){s.shopping[i].items[j].done=v;save();showShopList(i)}
 function shopRemove(i,j){s.shopping[i].items.splice(j,1);save();showShopList(i)}
 function shopDelete(i){if(!confirm('Delete "'+s.shopping[i].name+'" and all its items?'))return;s.shopping.splice(i,1);shopOpen=null;shopEdit=false;save();showShopping()}
