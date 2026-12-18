@@ -26,13 +26,14 @@ const shoppingSeed=[
 ];
 function shoppingFromSeed(){return shoppingSeed.map(l=>({id:l.id,name:l.name,note:l.note,items:l.items.map(r=>({n:r[0],q:r[1]||'',p:r[2]||0,s:r[3]||'',done:!!r[4]}))}))}
 const shopMoney=v=>v?'$'+(Math.round(v*100)/100).toLocaleString(undefined,{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}):'';
-let shopOpen=null,shopEdit=false;
+let shopOpen=null,shopEdit=false,shopPick=new Set();
 function shopStats(l){let left=l.items.filter(i=>!i.done);return{n:l.items.length,left:left.length,cost:left.reduce((t,i)=>t+(i.p||0),0)}}
 function showShopping(){
   s.shopping??=[];
   if(shopOpen!==null&&!s.shopping[shopOpen])shopOpen=null;
   if(shopOpen!==null)return showShopList(shopOpen);
-  app.innerHTML='<h2>Shopping lists</h2>'+(s.shopping.length?s.shopping.map((l,i)=>{let t=shopStats(l);return '<article><h3>'+esc(l.name)+'</h3><p>'+t.left+' of '+t.n+' left'+(t.cost?' · about '+shopMoney(t.cost):'')+'</p><button onclick="shopGo('+i+')">Open list</button></article>'}).join(''):'<article><p>No lists yet.</p></article>')+
+  app.innerHTML='<h2>Shopping lists</h2>'+(s.shopping.length?s.shopping.map((l,i)=>{let t=shopStats(l);return '<article><label style="display:flex;gap:10px;align-items:center;padding:0"><input type=checkbox style="width:24px;height:24px" '+(shopPick.has(i)?'checked ':'')+'onchange="shopPickToggle('+i+',this.checked)"><h3 style="margin:0">'+esc(l.name)+'</h3></label><p>'+t.left+' of '+t.n+' left'+(t.cost?' · about '+shopMoney(t.cost):'')+'</p><button onclick="shopGo('+i+')">Open list</button></article>'}).join(''):'<article><p>No lists yet.</p></article>')+
+  (s.shopping.length>1?'<p><button id=shopCombine'+(shopPick.size<2?' disabled':'')+' onclick="shopCombine()">Combine '+(shopPick.size>1?shopPick.size+' ':'')+'selected lists</button><br><small>Tick two or more lists. Same items merge into one line, so you buy each product once.</small></p>':'')+
   '<form id=shopNew><input required name=name placeholder="New list name"><button>Add list</button></form>';
   document.getElementById('shopNew').onsubmit=e=>{e.preventDefault();let v=new FormData(e.target).get('name').trim();if(!v)return;s.shopping.push({id:'l'+Date.now(),name:v,note:'',items:[]});save();shopOpen=s.shopping.length-1;shopEdit=false;showShopping()};
 }
@@ -51,3 +52,18 @@ function showShopList(i){
 function shopToggle(i,j,v){s.shopping[i].items[j].done=v;save();showShopList(i)}
 function shopRemove(i,j){s.shopping[i].items.splice(j,1);save();showShopList(i)}
 function shopDelete(i){if(!confirm('Delete "'+s.shopping[i].name+'" and all its items?'))return;s.shopping.splice(i,1);shopOpen=null;shopEdit=false;save();showShopping()}
+
+function shopPickToggle(i,v){v?shopPick.add(i):shopPick.delete(i);showShopping()}
+function shopCombine(){
+  let picks=[...shopPick].sort((a,b)=>a-b).map(i=>s.shopping[i]).filter(Boolean);if(picks.length<2)return;
+  let key=n=>n.toLowerCase().replace(/\s+/g,' ').trim(),map=new Map(),order=[];
+  picks.forEach(l=>l.items.forEach(it=>{let k=key(it.n),m=map.get(k);
+    if(!m){m={n:it.n,s:it.s||'',p:0,qs:[],done:true,from:[]};map.set(k,m);order.push(k)}
+    m.p=Math.max(m.p,it.p||0);m.done=m.done&&!!it.done;m.from.push(l.name);if(it.q)m.qs.push(l.name+': '+it.q)}));
+  let secs=[];order.forEach(k=>{let x=map.get(k).s;if(!secs.includes(x))secs.push(x)});
+  let items=[];secs.forEach(sec=>order.forEach(k=>{let m=map.get(k);if(m.s!==sec)return;
+    let q=m.from.length>1?'Needed for '+m.from.join(', ')+(m.qs.length?' — '+m.qs.join('; '):''):(m.qs[0]?m.qs[0].slice(m.from[0].length+2):'');
+    items.push({n:m.n,q,p:m.p,s:m.s,done:m.done})}));
+  let total=picks.reduce((c,l)=>c+l.items.length,0);
+  s.shopping.push({id:'c'+Date.now(),name:'Combined: '+picks.map(l=>l.name).join(' + '),note:'Merged from '+picks.length+' lists. '+(total-items.length)+' duplicate lines combined. Duplicate items use the highest price once; check quantities before buying.',items});
+  shopPick.clear();shopOpen=s.shopping.length-1;shopEdit=false;save();showShopping();scrollTo(0,0)}
