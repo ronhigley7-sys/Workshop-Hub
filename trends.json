@@ -1,245 +1,245 @@
 {
- "updated": "2026-12-14",
- "items": [
-  {
-   "name": "Monogrammed nightstand tray",
-   "why": "Hotel style bedrooms trending",
-   "level": "Beginner",
-   "tool": "CNC"
-  },
-  {
-   "name": "Lily pad catchall tray",
-   "why": "Mossy green nature decor",
-   "level": "Beginner",
-   "tool": "CNC"
-  },
-  {
-   "name": "Carved ornate mirror frame",
-   "why": "Ornate mirrors gaining interest",
-   "level": "Advanced",
-   "tool": "CNC"
-  },
-  {
-   "name": "Swan silhouette trinket tray",
-   "why": "Swan decor on the rise",
-   "level": "Intermediate",
-   "tool": "CNC"
-  },
-  {
-   "name": "Record and magazine display ledge",
-   "why": "Analog collections on show",
-   "level": "Beginner",
-   "tool": "Saw"
-  },
-  {
-   "name": "Collectible card display frame",
-   "why": "Card collection displays rising",
-   "level": "Intermediate",
-   "tool": "CNC"
-  },
-  {
-   "name": "Puzzle night sorting trays",
-   "why": "Home puzzle nights growing",
-   "level": "Beginner",
-   "tool": "CNC"
-  },
-  {
-   "name": "Wooden strategy game board",
-   "why": "Analog game nights",
-   "level": "Intermediate",
-   "tool": "CNC"
-  },
-  {
-   "name": "Curvy sculptural side table",
-   "why": "Sinuous curves in furniture",
-   "level": "Advanced",
-   "tool": "Both"
-  },
-  {
-   "name": "Layered silhouette bookends",
-   "why": "Popular CNC decor seller",
-   "level": "Beginner",
-   "tool": "CNC"
-  },
-  {
-   "name": "Slat wall panel",
-   "why": "Japandi slatted accents",
-   "level": "Beginner",
-   "tool": "Saw"
-  },
-  {
-   "name": "Fluted front cabinet",
-   "why": "Texture and curved profiles",
-   "level": "Advanced",
-   "tool": "CNC"
-  },
-  {
-   "name": "Arched wall shelf",
-   "why": "Curves and organic shapes",
-   "level": "Beginner",
-   "tool": "CNC"
-  },
-  {
-   "name": "Wavy edge mirror frame",
-   "why": "Organic shapes",
-   "level": "Intermediate",
-   "tool": "CNC"
-  },
-  {
-   "name": "Sculptural carved bowl",
-   "why": "Carved wood decor",
-   "level": "Intermediate",
-   "tool": "CNC"
-  },
-  {
-   "name": "Catchall valet tray",
-   "why": "Small personalized gift",
-   "level": "Beginner",
-   "tool": "CNC"
-  },
-  {
-   "name": "Personalized family name sign",
-   "why": "Steady CNC seller",
-   "level": "Beginner",
-   "tool": "CNC"
-  },
-  {
-   "name": "House number plaque",
-   "why": "Curb appeal",
-   "level": "Beginner",
-   "tool": "CNC"
-  },
-  {
-   "name": "Engraved coaster set",
-   "why": "Personalized gift",
-   "level": "Beginner",
-   "tool": "CNC"
-  },
-  {
-   "name": "Charcuterie board with juice groove",
-   "why": "Popular seller",
-   "level": "Beginner",
-   "tool": "CNC"
-  },
-  {
-   "name": "Live edge serving board",
-   "why": "Natural edge look",
-   "level": "Beginner",
-   "tool": "Saw"
-  },
-  {
-   "name": "Tiered dessert stand",
-   "why": "Entertaining",
-   "level": "Intermediate",
-   "tool": "Both"
-  },
-  {
-   "name": "Epoxy river side table",
-   "why": "Statement epoxy build",
-   "level": "Advanced",
-   "tool": "Both"
-  },
-  {
-   "name": "Wall mounted storage rail",
-   "why": "Wall storage demand",
-   "level": "Beginner",
-   "tool": "Saw"
-  },
-  {
-   "name": "Entryway bench with cubbies",
-   "why": "Small space storage",
-   "level": "Intermediate",
-   "tool": "Saw"
-  },
-  {
-   "name": "Floating nightstand with charging slot",
-   "why": "Hidden tech storage",
-   "level": "Intermediate",
-   "tool": "Both"
-  },
-  {
-   "name": "Coffee table with hidden storage",
-   "why": "Multi purpose furniture",
-   "level": "Advanced",
-   "tool": "Saw"
-  },
-  {
-   "name": "Pet leash station",
-   "why": "Personalized pet gifts",
-   "level": "Beginner",
-   "tool": "CNC"
-  },
-  {
-   "name": "Raised dog feeder with names",
-   "why": "Personalized pet gifts",
-   "level": "Intermediate",
-   "tool": "CNC"
-  },
-  {
-   "name": "Keepsake box with carved lid",
-   "why": "Heirloom, sentimental pieces",
-   "level": "Intermediate",
-   "tool": "CNC"
-  },
-  {
-   "name": "Jewelry organizer box",
-   "why": "Handcrafted boxes",
-   "level": "Intermediate",
-   "tool": "Both"
-  },
-  {
-   "name": "Layered topographic map art",
-   "why": "Wall art",
-   "level": "Intermediate",
-   "tool": "CNC"
-  },
-  {
-   "name": "Geometric wood wall art",
-   "why": "Wall art and decor",
-   "level": "Beginner",
-   "tool": "Saw"
-  },
-  {
-   "name": "Burl style inlay side table",
-   "why": "Burl wood warmth",
-   "level": "Advanced",
-   "tool": "Both"
-  },
-  {
-   "name": "Scalloped edge picture frame",
-   "why": "Curves and personalization",
-   "level": "Beginner",
-   "tool": "CNC"
-  },
-  {
-   "name": "Reading nook book ledge",
-   "why": "Cozy reading corners",
-   "level": "Beginner",
-   "tool": "Saw"
-  },
-  {
-   "name": "Wooden holiday ornaments",
-   "why": "Seasonal gifts",
-   "level": "Beginner",
-   "tool": "CNC"
-  },
-  {
-   "name": "Puzzle or wooden toy set",
-   "why": "Handmade toys",
-   "level": "Intermediate",
-   "tool": "CNC"
-  },
-  {
-   "name": "Recipe and tablet stand",
-   "why": "Kitchen gift",
-   "level": "Beginner",
-   "tool": "CNC"
-  },
-  {
-   "name": "Lap desk",
-   "why": "Work and study at home",
-   "level": "Beginner",
-   "tool": "CNC"
-  }
- ]
+  "updated": "2026-12-20",
+  "items": [
+    {
+      "name": "Tongue and groove wall paneling",
+      "why": "Paneling replacing plain white walls",
+      "level": "Beginner",
+      "tool": "Saw"
+    },
+    {
+      "name": "Applied molding wall panels",
+      "why": "Classic paneled rooms returning",
+      "level": "Intermediate",
+      "tool": "Saw"
+    },
+    {
+      "name": "Wavy side table",
+      "why": "Sculptural wooden side tables",
+      "level": "Advanced",
+      "tool": "Both"
+    },
+    {
+      "name": "White oak built-in shelving",
+      "why": "Custom built-ins and millwork",
+      "level": "Advanced",
+      "tool": "Saw"
+    },
+    {
+      "name": "Radius cabinet door",
+      "why": "Curved profiles gaining ground",
+      "level": "Advanced",
+      "tool": "CNC"
+    },
+    {
+      "name": "Cedar lantern box set",
+      "why": "Seasonal boxes sell steadily",
+      "level": "Beginner",
+      "tool": "CNC"
+    },
+    {
+      "name": "Live edge dining table",
+      "why": "Custom live edge tables trending",
+      "level": "Advanced",
+      "tool": "Saw"
+    },
+    {
+      "name": "Dresser molding upgrade",
+      "why": "Molding added to furniture",
+      "level": "Intermediate",
+      "tool": "Both"
+    },
+    {
+      "name": "Dark walnut floating shelf",
+      "why": "Dark wood finishes returning",
+      "level": "Beginner",
+      "tool": "Saw"
+    },
+    {
+      "name": "Decorative stair railing panel",
+      "why": "Decorative railings trending",
+      "level": "Advanced",
+      "tool": "Both"
+    },
+    {
+      "name": "Monogrammed nightstand tray",
+      "why": "Hotel style bedrooms trending",
+      "level": "Beginner",
+      "tool": "CNC"
+    },
+    {
+      "name": "Carved ornate mirror frame",
+      "why": "Ornate mirrors gaining interest",
+      "level": "Advanced",
+      "tool": "CNC"
+    },
+    {
+      "name": "Record and magazine display ledge",
+      "why": "Analog collections on show",
+      "level": "Beginner",
+      "tool": "Saw"
+    },
+    {
+      "name": "Collectible card display frame",
+      "why": "Card collection displays rising",
+      "level": "Intermediate",
+      "tool": "CNC"
+    },
+    {
+      "name": "Puzzle night sorting trays",
+      "why": "Home puzzle nights growing",
+      "level": "Beginner",
+      "tool": "CNC"
+    },
+    {
+      "name": "Wooden strategy game board",
+      "why": "Analog game nights",
+      "level": "Intermediate",
+      "tool": "CNC"
+    },
+    {
+      "name": "Curvy sculptural side table",
+      "why": "Sinuous curves in furniture",
+      "level": "Advanced",
+      "tool": "Both"
+    },
+    {
+      "name": "Slat wall panel",
+      "why": "Japandi slatted accents",
+      "level": "Beginner",
+      "tool": "Saw"
+    },
+    {
+      "name": "Fluted front cabinet",
+      "why": "Texture and curved profiles",
+      "level": "Advanced",
+      "tool": "CNC"
+    },
+    {
+      "name": "Arched wall shelf",
+      "why": "Curves and organic shapes",
+      "level": "Beginner",
+      "tool": "CNC"
+    },
+    {
+      "name": "Wavy edge mirror frame",
+      "why": "Organic shapes",
+      "level": "Intermediate",
+      "tool": "CNC"
+    },
+    {
+      "name": "Sculptural carved bowl",
+      "why": "Carved wood decor",
+      "level": "Intermediate",
+      "tool": "CNC"
+    },
+    {
+      "name": "Catchall valet tray",
+      "why": "Small personalized gift",
+      "level": "Beginner",
+      "tool": "CNC"
+    },
+    {
+      "name": "Personalized family name sign",
+      "why": "Steady CNC seller",
+      "level": "Beginner",
+      "tool": "CNC"
+    },
+    {
+      "name": "House number plaque",
+      "why": "Curb appeal",
+      "level": "Beginner",
+      "tool": "CNC"
+    },
+    {
+      "name": "Engraved coaster set",
+      "why": "Personalized gift",
+      "level": "Beginner",
+      "tool": "CNC"
+    },
+    {
+      "name": "Charcuterie board with juice groove",
+      "why": "Popular seller",
+      "level": "Beginner",
+      "tool": "CNC"
+    },
+    {
+      "name": "Live edge serving board",
+      "why": "Natural edge look",
+      "level": "Beginner",
+      "tool": "Saw"
+    },
+    {
+      "name": "Epoxy river side table",
+      "why": "Statement epoxy build",
+      "level": "Advanced",
+      "tool": "Both"
+    },
+    {
+      "name": "Wall mounted storage rail",
+      "why": "Wall storage demand",
+      "level": "Beginner",
+      "tool": "Saw"
+    },
+    {
+      "name": "Entryway bench with cubbies",
+      "why": "Small space storage",
+      "level": "Intermediate",
+      "tool": "Saw"
+    },
+    {
+      "name": "Floating nightstand with charging slot",
+      "why": "Hidden tech storage",
+      "level": "Intermediate",
+      "tool": "Both"
+    },
+    {
+      "name": "Coffee table with hidden storage",
+      "why": "Multi purpose furniture",
+      "level": "Advanced",
+      "tool": "Saw"
+    },
+    {
+      "name": "Pet leash station",
+      "why": "Personalized pet gifts",
+      "level": "Beginner",
+      "tool": "CNC"
+    },
+    {
+      "name": "Raised dog feeder with names",
+      "why": "Personalized pet gifts",
+      "level": "Intermediate",
+      "tool": "CNC"
+    },
+    {
+      "name": "Keepsake box with carved lid",
+      "why": "Heirloom, sentimental pieces",
+      "level": "Intermediate",
+      "tool": "CNC"
+    },
+    {
+      "name": "Layered topographic map art",
+      "why": "Wall art",
+      "level": "Intermediate",
+      "tool": "CNC"
+    },
+    {
+      "name": "Burl style inlay side table",
+      "why": "Burl wood warmth",
+      "level": "Advanced",
+      "tool": "Both"
+    },
+    {
+      "name": "Scalloped edge picture frame",
+      "why": "Curves and personalization",
+      "level": "Beginner",
+      "tool": "CNC"
+    },
+    {
+      "name": "Reading nook book ledge",
+      "why": "Cozy reading corners",
+      "level": "Beginner",
+      "tool": "Saw"
+    }
+  ]
 }
