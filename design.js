@@ -17,6 +17,8 @@ names.forEach((t,i)=>{const x=c*(i+.5),pw=c*.75,ph=H*.18,fs=Math.min(ph*.65,pw/(
 const gap=W>=20?16:W*.7;body+=hole((W-gap)/2,H*.06,.2)+hole((W+gap)/2,H*.06,.2)}
 else if(/bit/.test(name)&&/organi|holder|tray/.test(name)){({w:W,h:H}=dims(30,8.5));label='Bit organizer';body=rect(0,0,W,H,CUT,.5);
 [[H*.3,.26,1.75,'1/4 in shanks'],[H*.7,.51,2.5,'1/2 in shanks']].forEach(([y,d,step,t])=>{const k=Math.max(1,Math.floor((W-2)/step)+1),x0=(W-(k-1)*step)/2;for(let i=0;i<k;i++)body+=hole(x0+i*step,y,d,POCKET);body+=word(t,W/2,y+H*.17,Math.min(.5,H*.08))})}
+else if(/chess.*box/.test(name)){W=10.4;H=10.7;label='Chess box trays';
+[0,5.6].forEach(y=>{body+=rect(0,y,10.4,5.1,CUT,.25);for(let i=0;i<7;i++)body+=rect(.35+i*1.42,y+.35,1.18,4.4,POCKET,.3)})}
 else if(/chess/.test(name)){const s=dims(18,18),side=Math.min(s.w,s.h),b=side*.08,q=(side-2*b)/8;W=H=n3(side);label='Chessboard';body=rect(0,0,W,H,CUT,.25)+rect(b,b,8*q,8*q,MARK);
 for(let r=0;r<8;r++)for(let c=0;c<8;c++)if((r+c)%2)body+=rect(b+c*q,b+r*q,q,q,POCKET)}
 else if(/shelf/.test(name)){const s=dims(50,26),d=s.d||12,v=Math.max(1,s.h-1.5);W=Math.max(s.w,v);H=5*d+4;label='Shelf parts';
@@ -37,6 +39,7 @@ function downloadLayout(i){const p=s.projects[i];download((p.name.replace(/[^\p{
 const projOps=[
 [/hold-?down|round material|three-jaw/i,'Plywood',[['Alignment holes, slots and nut pockets','#9-04'],['Outside profile (leave tabs)','#9-04']]],
 [/sign|crest|barber|welcome/i,'Pine',[['Large lettering','#6 wide V-bit','#9-02'],['Pockets and card slots','#9-04','#4'],['Fine detail','#9-03','#6'],['Outside profile (leave tabs)','#9-04']]],
+[/chess.*box/i,'Hardwood',[['Flatten glued-up panels','#9-01'],['Tray pockets','#9-04','#4'],['Outside profile (leave tabs)','#9-04']]],
 [/chess/i,'Hardwood',[['Flatten the surface','#9-01'],['Square pockets for resin or inlay','#4','#1'],['Outside profile (leave tabs)','#9-04']]],
 [/leash/i,'Pine',[['Name lettering','#6 wide V-bit','#9-02'],['Paw pockets','#4','#1'],['Fine detail','#9-03'],['Outside profile (leave tabs)','#9-04']]],
 [/cutting|charcuterie|serving/i,'Hardwood',[['Flatten the board','#9-01'],['Juice groove and rounded grooves','#5','#2'],['Handle slots','#9-04'],['Outside profile (leave tabs)','#9-04']]],
