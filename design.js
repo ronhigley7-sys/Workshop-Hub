@@ -39,7 +39,7 @@ function downloadLayout(i){const p=s.projects[i];download((p.name.replace(/[^\p{
 const projOps=[
 [/hold-?down|round material|three-jaw/i,'Plywood',[['Alignment holes, slots and nut pockets','#9-04'],['Outside profile (leave tabs)','#9-04']]],
 [/sign|crest|barber|welcome/i,'Pine',[['Large lettering','#6 wide V-bit','#9-02'],['Pockets and card slots','#9-04','#4'],['Fine detail','#9-03','#6'],['Outside profile (leave tabs)','#9-04']]],
-[/chess.*box/i,'Hardwood',[['Flatten glued-up panels','#9-01'],['Tray pockets','#9-04','#4'],['Outside profile (leave tabs)','#9-04']]],
+[/chess.*box/i,'Hardwood',[['Flatten glued-up panels','#9-01']]],
 [/chess/i,'Hardwood',[['Flatten the surface','#9-01'],['Square pockets for resin or inlay','#4','#1'],['Outside profile (leave tabs)','#9-04']]],
 [/leash/i,'Pine',[['Name lettering','#6 wide V-bit','#9-02'],['Paw pockets','#4','#1'],['Fine detail','#9-03'],['Outside profile (leave tabs)','#9-04']]],
 [/cutting|charcuterie|serving/i,'Hardwood',[['Flatten the board','#9-01'],['Juice groove and rounded grooves','#5','#2'],['Handle slots','#9-04'],['Outside profile (leave tabs)','#9-04']]],
